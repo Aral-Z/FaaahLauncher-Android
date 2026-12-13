@@ -10,9 +10,8 @@ jobs:
       - name: Clone Open-Source Android Java Engine (ZalithLauncher)
         run: |
           git clone --depth 1 https://github.com/ZalithLauncher/ZalithLauncher.git src
-          cd src
 
-      - name: Rebrand to Faaah Launcher (Ismail Raza)
+      - name: Rebrand App Name to Faaah Launcher
         run: |
           cd src
           python3 - << 'EOF'
@@ -24,11 +23,6 @@ jobs:
                       txt = open(p, "r", encoding="utf-8").read()
                       txt = re.sub(r'(<string name="app_name">)[^<]*(</string>)', r'\1Faaah Launcher\2', txt)
                       open(p, "w", encoding="utf-8").write(txt)
-          for fn in ("ZalithLauncher/build.gradle.kts", "ZalithLauncher/build.gradle"):
-              if os.path.isfile(fn):
-                  g = open(fn, "r", encoding="utf-8").read()
-                  g = g.replace("com.movtery.zalithlauncher", "com.ismailraza.faaahlauncher")
-                  open(fn, "w", encoding="utf-8").write(g)
           EOF
 
       - name: Set up JDK 17
@@ -50,4 +44,3 @@ jobs:
         with:
           name: FaaahLauncher-Standalone-APK
           path: src/ZalithLauncher/build/outputs/apk/debug/*.apk
-          
